@@ -1,0 +1,74 @@
+{
+  "score": 6,
+  "label": "Weak",
+  "dimension_scores": {
+    "claim": 0.25,
+    "evidence": 4.96,
+    "reasoning": 1.04
+  },
+  "strong_points": [
+    {
+      "sentence": "2018 [7] “The digital twin is actually a living model of the physical asset or system, which continually adapts to operational changes based on the co…",
+      "type": "evidence",
+      "reason": "Provides concrete empirical or cited support with strong evidence signals."
+    },
+    {
+      "sentence": "D4 is the final block in the IoT system, as illustrated in Table 2.",
+      "type": "evidence",
+      "reason": "Provides concrete empirical or cited support with strong evidence signals."
+    },
+    {
+      "sentence": "The collected data will then go through a processing phase in which it is sorted according to specific requirements.",
+      "type": "evidence",
+      "reason": "Provides concrete empirical or cited support with strong evidence signals."
+    },
+    {
+      "sentence": "Table 3 is produced as a result of analysing Table 2 by Bibri and Krogstie [72]; however, it is slightly different in presentation.",
+      "type": "reasoning",
+      "reason": "Uses explicit logical connectors to link premises and conclusions."
+    },
+    {
+      "sentence": "This last layer of the application domain is needed to ensure the data is collected properly, for example, with Predix, Mindsphere and Storm, to name …",
+      "type": "evidence",
+      "reason": "Provides concrete empirical or cited support with strong evidence signals."
+    }
+  ],
+  "weak_points": [
+    {
+      "sentence": "This work is licensed under a Creative Commons Attribution 4.0 License.",
+      "reason": "No claim, evidence, or reasoning signals detected; sentence has no argumentative role."
+    },
+    {
+      "sentence": "This article has been accepted for publication in a future issue of this journal, but has not been fully edited.",
+      "reason": "No claim, evidence, or reasoning signals detected; sentence has no argumentative role."
+    },
+    {
+      "sentence": "Citation information: DOI 10.1109/ACCESS.2020.2998358, IEEE Access Digital Twin: Enabling Technologies, Challenges and Open Research AIDAN FULLER1, (S…",
+      "reason": "No claim, evidence, or reasoning signals detected; sentence has no argumentative role."
+    },
+    {
+      "sentence": "2Astec IT Solutions Limited, Rugeley, Staffordshire, WS15 1UW.",
+      "reason": "No claim, evidence, or reasoning signals detected; sentence has no argumentative role."
+    },
+    {
+      "sentence": "Corresponding author: Aidan Fuller (e-mail: a.fuller@keele.ac.uk) ABSTRACT Digital Twin technology is an emerging concept that has become the centre o…",
+      "reason": "No claim, evidence, or reasoning signals detected; sentence has no argumentative role."
+    }
+  ],
+  "suggestions": [
+    "Add more empirical citations and quantitative data — evidence contributes only 4.96 pts (raw: 11.0% of sentences).",
+    "Include more explicit logical connectors (therefore, thus, because, consequently) to make inferential reasoning visible to the reader.",
+    "84% of sentences have no argumentative role — revise filler sentences to serve as claims, evidence, or reasoning.",
+    "Strengthen claim density: add explicit thesis statements at section openings and articulate sub-claims for each major argument."
+  ],
+  "summary": "The paper currently scores in the weak range (6/100). Evidence signals appear in only 11% of sentences, and reasoning connectors in 4%. Significantly more empirical support, explicit logical linkage, and clearly stated claims are needed.",
+  "_meta": {
+    "total_sentences": 843,
+    "claim_count": 7,
+    "evidence_count": 93,
+    "reasoning_count": 35,
+    "claim_raw_pct": 0.83,
+    "evidence_raw_pct": 11.03,
+    "reasoning_raw_pct": 4.15
+  }
+}

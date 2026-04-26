@@ -1,0 +1,56 @@
+{
+  "paper_type": "Literature Review",
+  "score": 25,
+  "label": "Weak",
+  "dimension_scores": {
+    "claim": 24.358974358974358,
+    "evidence": 0.0,
+    "reasoning": 0.7692307692307692
+  },
+  "strong_points": [],
+  "weak_points": [
+    {
+      "sentence": "The Digital Twin is defined extensively but is best described as the effortless integration of data between a physical and virtual machine in either direction.",
+      "reason": "Sentence is vague, hedge-heavy, or lacks clear argumentative contribution."
+    },
+    {
+      "sentence": "The challenges, applications, and enabling technologies for Artificial Intelligence, Internet of Things (IoT) and Digital Twins are presented.",
+      "reason": "Sentence is vague, hedge-heavy, or lacks clear argumentative contribution."
+    },
+    {
+      "sentence": "A review of publications relating to Digital Twins is performed, producing a categorical review of recent papers.",
+      "reason": "Sentence is vague, hedge-heavy, or lacks clear argumentative contribution."
+    },
+    {
+      "sentence": "INTRODUCTION Digital Twin is at the forefront of the Industry 4.0 revolution facilitated through advanced data analytics and the Internet of Things (IoT) connec…",
+      "reason": "Sentence is vague, hedge-heavy, or lacks clear argumentative contribution."
+    },
+    {
+      "sentence": "In conducting this review, we are attempting to answer the following research questions: RQ1.",
+      "reason": "Sentence is vague, hedge-heavy, or lacks clear argumentative contribution."
+    }
+  ],
+  "suggestions": [
+    "Evidence is relatively low compared to claims — add more citations or empirical support.",
+    "Reasoning is underdeveloped — include more comparisons, synthesis, or explanations."
+  ],
+  "summary": "This Literature Review paper currently scores in the weak range (25/100). Evidence signals appear in only 0% of argumentative sentences, reasoning in 3%, and claims in 97%. Significantly more empirical support, explicit logical linkage, and clearly stated claims are needed.",
+  "final_evaluation": "\nOverall Score: 25/100\n\nVerdict:\nWeak argument structure; needs better claims and evidence.\n",
+  "claim_audit": {
+    "supported_claims": [],
+    "unsupported_claims": [
+      "In addition to a framework, the authors also present several applications citing the feasibility of each.",
+      "The paper provides a foundation for other researchers to investigate the field further."
+    ]
+  },
+  "_meta": {
+    "total_sentences": 770,
+    "claim_count": 38,
+    "evidence_count": 0,
+    "reasoning_count": 1,
+    "other_count": 767,
+    "claim_raw_pct": 97.0,
+    "evidence_raw_pct": 0.0,
+    "reasoning_raw_pct": 3.0
+  }
+}

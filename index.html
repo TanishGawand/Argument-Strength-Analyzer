@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Argument Analyzer</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+
+        input {
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .score-box {
+            margin-top: 20px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .fill {
+            height: 10px;
+            background: green;
+            border-radius: 5px;
+        }
+
+        .strong {
+            background-color: #d4edda;
+            padding: 8px;
+            margin-bottom: 5px;
+        }
+
+        .weak {
+            background-color: #f8d7da;
+            padding: 8px;
+            margin-bottom: 5px;
+        }
+
+        #fullText {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.strong {
+    background-color: #c8f7c5;
+    padding: 3px;
+    border-radius: 3px;
+}
+
+.weak {
+    background-color: #f7c5c5;
+    padding: 3px;
+    border-radius: 3px;
+}
+
+.dashboard {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+}
+
+.top-section {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.top-section p {
+    max-width: 600px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.score-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    position: relative;
+
+    /* Dynamic fill */
+    background: conic-gradient(
+        var(--circle-color) calc(var(--score) * 3.6deg),
+        #e0e0e0 0deg
+    );
+}
+
+/* Inner white circle */
+.score-circle::before {
+    content: "";
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* Text inside */
+.score-text {
+    position: absolute;
+    color: black;   /* ✅ ALWAYS BLACK */
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge:first-child {
+    background: #ffc107;
+    color: black;
+}
+
+.badge.purple {
+    background: #42a6c1;
+    color: white;
+}
+
+.stats-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.stat-card {
+    background: #f1f3f5;
+    padding: 12px;
+    border-radius: 8px;
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    margin: 4px 0 12px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 5px;
+    opacity: 0.9
+}
+
+.dashboard {
+    padding: 24px;
+}
+    </style>
+</head>
+
+<body>
+
+<h2>📄 Research Argument Analyzer</h2>
+
+<input type="file" id="pdfFile" accept="application/pdf">
+<br>
+<button onclick="analyze()">Analyze PDF</button>
+
+<div id="dashboard" style="margin-top:20px;"></div>
+
+<h3>🟢 Strong Points</h3>
+<div id="strong"></div>
+
+<h3>🔴 Weak Points</h3>
+<div id="weak"></div>
+
+<h3>💡 Suggestions</h3>
+<ul id="suggestions"></ul>
+
+<h3>📊 Final Evaluation</h3>
+<div id="finalEval" class="dashboard"></div>
+
+<h3>⚖️ Claim Audit</h3>
+<div id="claimAudit" class="dashboard"></div>
+
+<h3>📄 Full Paper (Highlighted)</h3>
+<div id="fullText" style="
+    background:white;
+    padding:10px;
+    border-radius:5px;
+    line-height:1.6;
+"></div>
+
+<script>
+async function analyze() {
+    try {
+        const fileInput = document.getElementById("pdfFile");
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert("Please upload a PDF file");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res = await fetch("http://127.0.0.1:5000/analyze", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!res.ok) {
+            throw new Error("Server error");
+        }
+
+        const data = await res.json();
+
+        // =========================
+// NEW SECTIONS (ADVANCED)
+// =========================
+
+// Final Evaluation
+document.getElementById("finalEval").innerHTML = `
+    <div style="white-space: pre-line;">
+        ${data.final_evaluation}
+    </div>
+`;
+
+// Claim Audit
+let claimHTML = "<b>✅ Supported Claims:</b><br>";
+data.claim_audit.supported_claims.forEach(c => {
+    claimHTML += `<div class="strong">${c}</div>`;
+});
+
+claimHTML += "<br><b>⚠️ Unsupported Claims:</b><br>";
+data.claim_audit.unsupported_claims.forEach(c => {
+    claimHTML += `<div class="weak">${c}</div>`;
+});
+
+document.getElementById("claimAudit").innerHTML = claimHTML;
+
+        const meta = data._meta;
+
+        let color = "#007bff"; // default
+
+if (data.label === "Weak") {
+    color = "#dc3545";   // red
+} else if (data.label === "Moderate") {
+    color = "#ffc107";   // yellow/orange
+} else if (data.label === "Strong") {
+    color = "#28a745";   // green
+}
+
+document.getElementById("dashboard").innerHTML = `
+<div class="dashboard">
+
+    <div class="top-section">
+        <div class="score-circle" 
+     style="--score:${data.score}; --circle-color:${color};">
+    <div class="score-text">${data.score}</div>
+</div>
+        <div>
+           <span class="badge" style="background:${color}; color:white;">
+    ${data.label}
+</span>
+            <span class="badge purple">${data.paper_type}</span>
+
+            <p style="margin-top:8px;">${data.summary}</p>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <b>Total</b><br>${meta.total_sentences}
+        </div>
+
+        <div class="stat-card">
+            <b>Claims</b><br>${meta.claim_count}
+        </div>
+
+        <div class="stat-card">
+            <b>Evidence</b><br>${meta.evidence_count}
+        </div>
+
+        <div class="stat-card">
+            <b>Reasoning</b><br>${meta.reasoning_count}
+        </div>
+
+        <div class="stat-card">
+            <b>Background</b><br>${meta.other_count}
+        </div>
+    </div>
+
+    <br>
+
+    Claims (${Math.round(meta.claim_raw_pct)}%)
+    <div class="progress-bar">
+        <div class="progress-fill" style="width:${meta.claim_raw_pct}%; background:#3b82f6;"></div>
+    </div>
+
+    Evidence (${Math.round(meta.evidence_raw_pct)}%)
+    <div class="progress-bar">
+        <div class="progress-fill" style="width:${meta.evidence_raw_pct}%; background:#28a745;"></div>
+    </div>
+
+    Reasoning (${Math.round(meta.reasoning_raw_pct)}%)
+    <div class="progress-bar">
+        <div class="progress-fill" style="width:${meta.reasoning_raw_pct}%; background:#42a6c1;"></div>
+    </div>
+
+</div>
+`;
+
+        // Strong Points
+        let strongHTML = "";
+        data.strong_points.forEach(s => {
+            strongHTML += `<div class="strong">${s.sentence}</div>`;
+        });
+        document.getElementById("strong").innerHTML = strongHTML;
+
+        // Weak Points
+        let weakHTML = "";
+        data.weak_points.forEach(s => {
+            weakHTML += `<div class="weak">${s.sentence}</div>`;
+        });
+        document.getElementById("weak").innerHTML = weakHTML;
+
+        // Suggestions
+        let sugHTML = "";
+        data.suggestions.forEach(s => {
+            sugHTML += `<li>${s}</li>`;
+        });
+        document.getElementById("suggestions").innerHTML = sugHTML;
+
+const strongSet = new Set(data.strong_points.map(s => s.sentence));
+const weakSet = new Set(data.weak_points.map(s => s.sentence));
+
+let output = "";
+
+data.all_sentences.forEach(sentence => {
+    let clean = sentence.trim();
+
+    if (strongSet.has(clean)) {
+        output += `<span class="strong">${clean}</span> `;
+    } else if (weakSet.has(clean)) {
+        output += `<span class="weak">${clean}</span> `;
+    } else {
+        output += clean + " ";
+    }
+});
+
+document.getElementById("fullText").innerHTML = output;        
+
+    } catch (err) {
+        console.error(err);
+        alert("Error connecting to backend. Make sure Flask is running.");
+    }
+}
+</script>
+
+</body>
+</html>
